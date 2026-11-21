@@ -7,7 +7,7 @@ Kaggle 실전 응용(조기 종료 편향 제거, 지름길 진단, 30분 사전
 ## 파일
 
 - `docs/grokking.html` — 워크북 원본(인쇄용 A4 CSS, MathJax)
-- `docs/grokking.pdf` — 렌더 결과 21쪽
+- `docs/grokking.pdf` — 렌더 결과 22쪽
 - `docs/cover.png`, `docs/page-03.png` — 미리보기
 
 ## 한 줄 요약

@@ -134,7 +134,7 @@ pre code{background:none;padding:0;font-size:inherit}
 /* ── 출처 ─────────────────────────────────────────────────────────────── */
 .src{font-size:14px;color:var(--ink-soft)}
 .src li{margin:6px 0}
-.src a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft);word-break:break-all}
+.src a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft);word-break:normal;overflow-wrap:anywhere}
 .small{font-size:14px;color:var(--muted)} /* 캡션·각주용 14px — 의도된 크기 */
 
 /* ── 인쇄 ─────────────────────────────────────────────────────────────── */
@@ -178,7 +178,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 
 <section class="step">
 <h2><span class="num">00</span>이 책을 읽는 법</h2>
-<p class="lead">이미 아는 것 위에만 새 것을 얹는다. 모르는 용어는 먼저 그 자리에서 설명하고 넘어간다.</p>
+<p class="lead">1~7단계는 원리, 8~10단계는 Kaggle에서 실제로 만지는 부분, 11단계는 한 장 요약이다. 이미 아는 것 위에만 새 것을 얹고, 모르는 용어는 그 자리에서 풀어 쓴다.</p>
 <table>
 <caption>이미 아는 것 → 이 책이 붙이는 것</caption>
 <thead><tr><th>여러분이 이미 아는 것</th><th>이 책이 붙이는 것</th></tr></thead>
@@ -198,8 +198,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <section class="step">
 <h2><span class="num">01</span>학습곡선이 두 번 꺾인다</h2>
 <h3><span class="tag">왜 필요한가</span>한 번의 꺾임으로는 설명되지 않는 곡선이 있다</h3>
-<p>보통 학습곡선은 이렇게 생겼다. train 정확도가 오르고, val 정확도도 따라 오르다가, 어느 지점부터 val이 꺾여 내려간다. 그래서 “가장 좋았던 지점에서 멈춘다”가 정답이 된다.</p>
-<p>그런데 데이터가 아주 작고 과제가 아주 규칙적인 조건에서는 <b>다른 곡선</b>이 나온다. train은 1,000보 만에 100%가 되는데, val은 10만 보가 지나도록 동전 던지기 수준에 머문다. 그리고 100만 보 근처에서 <b>수직으로</b> 솟는다. 두 번째 꺾임이다.</p>
+<p>보통은 train과 val이 같이 오르다가, 어느 지점부터 val만 꺾여 내려간다. 그래서 “가장 좋았던 지점에서 멈춘다”가 정답이 된다. 그런데 이 규칙이 통하지 않는 곡선이 있다. val이 꺾인 채로 오래 멈춰 있다가 마지막에 다시 솟는 곡선이다.</p>
+<p>데이터가 작고 과제가 규칙적이면 그런 일이 실제로 일어난다. train은 1,000걸음 만에 100%가 되는데 val은 10만 걸음이 지나도록 동전 던지기 수준에 머문다. 그리고 100만 걸음 근처에서 <b>한꺼번에</b> 솟는다.</p>
 
 <div class="analogy">
 <span class="lbl">비유</span>
@@ -280,7 +280,7 @@ $$ a_{\text{train}}(t)\approx 1 \quad \text{for } t>t_{\text{mem}}, \qquad a_{\t
 <tr><td><b>일반화 해</b></td><td>입력의 규칙을 계산한다. 공식과 같다.</td><td class="num">0에 가까움</td><td class="num">작음</td><td>느림</td></tr>
 </tbody>
 </table>
-<p>파라미터가 데이터보다 훨씬 많으면(과매개변수) 암기 해는 <b>항상 존재</b>하고, 경사하강은 그곳에 아주 쉽게 도달한다. 그런데 손실함수 지형에는 일반화 해도 함께 있다. 문제는 그쪽이 <b>더 멀고 좁다</b>는 것.</p>
+<p>파라미터가 데이터보다 훨씬 많으면(과매개변수) 암기 해는 <b>항상 존재</b>하고, 경사하강은 그곳에 먼저 도달한다. 그런데 손실함수 지형에는 일반화 해도 함께 있다. 문제는 그쪽이 <b>더 멀고 좁다</b>는 점이다.</p>
 
 <div class="analogy">
 <span class="lbl">비유</span>
@@ -372,7 +372,7 @@ $$ w_{t+1}=w_t(1-\eta\lambda) $$
 </table>
 <div class="key">
 <span class="lbl">핵심</span>
-<p>λ를 10배 키우면 지연은 <b>10분의 1</b>이 아니라, 걸음 수 기준으로 정확히 1/10씩 줄어든다(로그 스케일). 반대로 λ가 0.01이면 절반이 되는 데 <b>7만 걸음</b>이 걸린다. 이 시간이 그대로 “평평한 구간”으로 보인다. 즉 그로킹의 지연은 신비가 아니라 <b>정규화 속도와 학습률의 곱</b>이 만드는 시간 상수다.</p>
+<p>λ를 10배 키우면 절반이 되는 걸음 수도 정확히 10분의 1이 된다. 위 표에서 69,314 → 6,931이 그렇다. 반대로 λ가 0.01이면 절반이 되는 데 <b>7만 걸음</b>이 걸리고, 그 시간이 그대로 “평평한 구간”으로 보인다. 그로킹의 지연은 신비가 아니라 <b>정규화 세기와 학습률의 곱</b>이 만드는 시간 상수다.</p>
 </div>
 <div class="warn">
 <span class="lbl">주의</span>
@@ -396,7 +396,7 @@ $$ w_{t+1}=w_t(1-\eta\lambda) $$
 <section class="step">
 <h2><span class="num">04</span>세 국면: 암기 → 회로 형성 → 정리</h2>
 <h3><span class="tag">왜 필요한가</span>곡선 두 개로는 내부에서 뭐가 일어나는지 모른다</h3>
-<p>Nanda 등(2023)은 1층 트랜스포머가 113으로 나눈 나머지 덧셈을 배울 때 내부 가중치를 직접 뜯어봤다. 결론은 이렇다. 모델은 결국 <b>이산 푸리에 변환(DFT)</b>과 삼각함수 항등식으로 덧셈을 회전으로 바꾸는 회로를 만든다. 그리고 그 회로는 갑자기 생기지 않는다.</p>
+<p>Nanda 등(2023)은 1층 트랜스포머가 113으로 나눈 나머지 덧셈을 배울 때 내부 가중치를 직접 뜯어봤다. 모델은 <b>이산 푸리에 변환(DFT)</b>과 삼각함수 항등식으로 덧셈을 회전으로 바꾸는 회로를 만든다. 그 회로는 갑자기 생기지 않는다.</p>
 <table>
 <caption>세 국면 (Nanda et al. 2023, 모듈러 덧셈 mod 113, train 30%)</caption>
 <thead><tr><th>국면</th><th class="num">train</th><th class="num">val</th><th>내부에서 벌어지는 일</th></tr></thead>
@@ -472,7 +472,7 @@ $$ w_{t+1}=w_t(1-\eta\lambda) $$
 
 <section class="step">
 <h2><span class="num">06</span>컴퓨터 비전에서는 어떻게 보이나</h2>
-<h3><span class="tag">정직하게</span>이미지에서는 덜 선명하다</h3>
+<h3><span class="tag">먼저 짚을 것</span>이미지에서는 덜 선명하다</h3>
 <p>모듈러 연산처럼 원래 규칙이 딱 떨어지는 과제와 달리, 이미지는 <b>픽셀 공간이 매끄럽다</b>. 고양이 사진 두 장은 픽셀 수준에서 조금씩만 다르다. 그래서 모델은 “완전 암기”와 “완전 일반화” 사이의 <b>부분 일반화</b>에 일찍 도달한다. 곡선이 계단이 아니라 완만한 경사가 된다. 원 논문 계열에서도 이미지 데이터의 그로킹은 “약하고, 조건이 갖춰져야 보인다”고 보고된다.</p>
 <table>
 <caption>과제별로 보고된 그로킹의 강도</caption>
@@ -500,7 +500,7 @@ $$ w_{t+1}=w_t(1-\eta\lambda) $$
 
 <section class="step">
 <h2><span class="num">07</span>비전 그로킹이 일어나는 네 가지 조건</h2>
-<p class="lead">아래 네 개가 동시에 성립할 때 곡선이 계단이 된다. 하나라도 빠지면 완만한 경사가 되거나 아예 안 보인다.</p>
+<p class="lead">아래 네 조건이 동시에 성립할 때 곡선이 계단이 된다. 하나라도 빠지면 완만한 경사가 되거나 아예 안 보인다. 마지막 줄은 있으면 더 선명해지는 보너스 조건이다.</p>
 <table>
 <caption>조건과 Kaggle 손잡이</caption>
 <thead><tr><th>조건</th><th>왜 필요한가</th><th>Kaggle에서 만지는 손잡이</th></tr></thead>
@@ -518,7 +518,7 @@ $$ w_{t+1}=w_t(1-\eta\lambda) $$
 </div>
 <div class="key">
 <span class="lbl">방향 감각</span>
-<p>데이터를 늘리면 지연이 줄어든다(de-grokking). 이것이 실무에서 가장 강력한 손잡이다. 그로킹을 “없애고 싶다”면 데이터를 늘리고, “보고 싶다”면 데이터를 줄인다.</p>
+<p>데이터를 늘리면 지연이 줄어든다(de-grokking). 실무에서 먼저 만질 손잡이가 이것이다. 그로킹을 “없애고 싶다”면 데이터를 늘리고, “보고 싶다”면 데이터를 줄인다.</p>
 </div>
 <div class="ex"><span class="lbl">확인</span>
 <p>Kaggle 대회에서 val 점수가 30에폭째 정체되어 있다. 그로킹일 가능성을 확인하려면 무엇을 먼저 확인해야 하는가? 두 가지만 답하라.</p>
@@ -528,7 +528,7 @@ $$ w_{t+1}=w_t(1-\eta\lambda) $$
 <section class="step">
 <h2><span class="num">08</span>Kaggle 30분 실험실</h2>
 <h3><span class="tag">목표</span>내 손으로 곡선을 한 번 본다</h3>
-<p>MNIST에서 클래스당 100장(총 1,000장)만 골라 MLP를 학습시킨다. weight decay를 1.0으로 크게 주고, 마지막 층에 스케일 \(\alpha=9\)를 곱한다. 이 조합이 “Grokking at the Edge of Numerical Stability” 부록 D.1의 설정과 같은 계열이다. T4에서 몇 분이면 끝난다.</p>
+<p>MNIST에서 클래스당 100장(총 1,000장)만 골라 MLP를 학습시킨다. weight decay를 1.0으로 크게 주고, 마지막 층에 스케일 \(\alpha=9\)를 곱한다. α=9에 train 1,000장을 쓰는 구성은 Omnigrok(2023) 부록 C가 그로킹을 지연시키려고 쓴 설정과 같은 계열이다. T4에서 30분 안팎이 걸린다(처리량에 따라 다르니 1에폭을 재서 판단한다).</p>
 <pre><code>import torch, torch.nn as nn, torchvision as tv
 
 torch.manual_seed(0)
@@ -634,7 +634,7 @@ for ep in range(epochs):
 
 <section class="step">
 <h2><span class="num">10</span>내 문제에 붙이기</h2>
-<p class="lead">Kaggle 환경, 의료영상, 소량 데이터. 이 셋에서 그로킹 지식이 실제로 바꾸는 네 가지.</p>
+<p class="lead">Kaggle 환경, 의료영상, 소량 데이터에서 그로킹 지식이 실제로 바꾸는 것은 네 가지다.</p>
 
 <h3><span class="tag">A</span>조기 종료 편향 제거</h3>
 <p>소수 클래스 파인튜닝에서 val이 20에폭 평평하면 대부분 멈춘다. 그런데 그 구간이 2국면일 수 있다. <b>스케줄 끝까지 돌리고 마지막 20% 구간을 따로 평가</b>하는 것만으로 점수가 오르는 경우가 있다. 비용은 GPU 시간이고, 판단은 곡선이 한다.</p>
@@ -682,7 +682,7 @@ for ep in range(epochs):
 <h2><span class="num">11</span>정리: 한 장 카드</h2>
 <div class="key">
 <span class="lbl">정리</span>
-<p><b>그로킹</b> = train이 먼저 100%가 된 뒤, 아주 늦게 val이 따라오는 현상. 원인은 (1) 암기 해와 일반화 해가 공존하고 (2) 정규화가 노름을 낮추는 속도가 느리기 때문. 겉으로는 계단이지만 내부 진행은 매끄럽다. 비전에서는 약하게 나타나며, 데이터가 적고 하위 구조가 있을 때 선명해진다.</p>
+<p><b>그로킹</b> = train이 먼저 100%가 된 뒤, 아주 늦게 val이 따라오는 현상. 원인은 (1) 암기 해와 일반화 해가 공존하고 (2) 정규화가 노름을 낮추는 속도가 느리기 때문. 겉으로는 계단처럼 보이지만 내부 진행은 매끄럽다. 비전에서는 약하게 나타난다. 데이터가 적고 라벨에 하위 구조가 있을 때만 선명해진다.</p>
 </div>
 <table>
 <caption>한눈에</caption>
@@ -764,7 +764,7 @@ for ep in range(epochs):
 <div class="ans"><span class="lbl">10</span><p>1에폭 = 20,000 ÷ 900 ≈ 22.2초. 12시간 = 43,200초 → 약 <b>1,944 에폭</b>. 배치 128이면 1에폭 ≈ 156걸음이므로 총 ≈ 303,000걸음. 6,931걸음은 약 44에폭이므로 <b>충분히 관찰 가능</b>하다.</p></div>
 </section>
 
-<section class="step">
+<section class="step newpage">
 <h2><span class="num">출처</span>더 공부하려면</h2>
 <ol class="src">
 <li>Power, Burda, Edwards, Babuschkin, Misra. <i>Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets.</i> 2022. <a href="https://arxiv.org/abs/2201.02177">arxiv.org/abs/2201.02177</a></li>
