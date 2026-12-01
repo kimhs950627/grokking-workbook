@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>그로킹 워크북 — 외운 것과 깨우친 것 사이</title>
+<meta name="description" content="딥러닝이 학습곡선을 두 번 꺾는 이유. 그로킹(지연된 일반화)을 정의·원리·세 국면·비전·Kaggle 실전까지 11단계로 따라가는 A4 워크북."/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#F4EDE3; --surface:#FBF6EF; --fg:#241A14; --muted:#6F6860; --border:#C6BDB2;
+  --accent:#AC5228; --accent-soft:#CB9379; --deep:#6A3219;
+  --sans:"Pretendard Variable","Pretendard",system-ui,sans-serif;
+  --serif:"Gowun Batang",Georgia,serif;
+  --mono:"JetBrains Mono","D2Coding",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);
+  font-size:17px;line-height:1.68;word-break:keep-all;
+  background-image:radial-gradient(1100px 520px at 12% -8%,#FBF6EF 0%,transparent 62%)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:740px;margin:0 auto;padding:0 26px}
+header{padding:76px 0 56px;border-bottom:1px solid var(--border)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+h1{font-family:var(--serif);font-size:clamp(30px,5vw,46px);line-height:1.16;margin:14px 0 0;letter-spacing:-.02em}
+h1 em{display:block;font-style:normal;color:var(--accent);font-size:.62em;margin-top:10px}
+.sub{margin:22px 0 0;font-size:17px;color:#4B3D33;max-width:52ch}
+.desc{margin:14px 0 0;font-size:15px;color:var(--muted);max-width:54ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.meta span{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--deep);
+  background:var(--surface);border:1px solid var(--border);padding:5px 11px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;font-family:var(--sans);font-size:14px;font-weight:600;
+  padding:13px 22px;text-decoration:none;border-radius:8px;
+  background:var(--accent);color:#FFF8F3;border:1px solid var(--accent)}
+.btn:hover{background:var(--deep);border-color:var(--deep)}
+.btn.ghost{background:transparent;color:var(--deep);border-color:var(--border)}
+.btn.ghost:hover{background:var(--surface);border-color:var(--accent-soft)}
+main{padding:52px 0 24px}
+h2{font-family:var(--sans);font-size:12px;letter-spacing:.18em;color:var(--accent);
+  text-transform:uppercase;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.goals{background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:24px 26px;margin:0 0 48px}
+.goals .goalhead{font-family:var(--sans);font-size:14px;font-weight:700;margin:0 0 12px;color:var(--deep)}
+.goals ol{margin:0;padding-left:20px}
+.goals li{margin-bottom:7px;font-size:15px;color:#3B2F27}
+ol.steps{list-style:none;counter-reset:s;margin:0 0 48px;padding:0}
+ol.steps li{counter-increment:s;display:flex;gap:16px;padding:12px 0;
+  border-bottom:1px solid #E4DACE;align-items:baseline}
+ol.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);
+  font-size:12px;color:var(--accent-soft);min-width:26px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:48px}
+.card{display:block;background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;padding:18px 20px;text-decoration:none;color:inherit}
+.card:hover{border-color:var(--accent-soft)}
+.card b{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--accent);display:block;margin-bottom:6px}
+.card span{font-size:15px;display:block}
+.card em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--muted);display:block;margin-top:8px}
+p{max-width:62ch}
+code{font-family:var(--mono);font-size:.88em;background:#EEE4D6;padding:.15em .4em;border-radius:4px}
+footer{border-top:1px solid var(--border);padding:26px 0 56px;
+  font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.9}
+footer a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media (max-width:600px){header{padding:52px 0 40px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">ML/DL 학습 워크북 · 2026.11</div>
+    <h1>그로킹<em>외운 것과 깨우친 것 사이</em></h1>
+    <p class="sub">정확도 99%까지 외운 모델이 새 데이터에서 10%에 머문다. 그런데 학습을 멈추지 않고 계속 돌리면
+      어느 순간 90%가 된다. 이 책은 그 “어느 순간”이 왜 생기고, 언제 믿을 수 있으며,
+      비전과 Kaggle에서 어떻게 써먹는지를 다룬다.</p>
+    <div class="meta">
+      <span>CNN·ViT를 아는 분을 위한 안내서</span>
+      <span>전 11단계</span>
+      <span>연습문제 10</span>
+      <span>22쪽 · A4</span>
+    </div>
+    <div class="cta">
+      <a class="btn" href="grokking.pdf">PDF 내려받기 (1.9MB)</a>
+      <a class="btn ghost" href="grokking.html">웹에서 읽기</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="goals">
+    <p class="goalhead">이 책이 끝나면 할 수 있는 것</p>
+    <ol>
+      <li>그로킹을 정의하고, 과적합·이중 하강과 구분해서 설명한다.</li>
+      <li>암기 해와 일반화 해, 가중치 노름, weight decay가 어떻게 맞물리는지 숫자로 따라간다.</li>
+      <li>내 Kaggle 노트북에서 그로킹을 30분 안에 재현하고, 학습곡선에서 그 구간을 읽어낸다.</li>
+    </ol>
+  </div>
+
+  <h2>차례</h2>
+  <ol class="steps">
+    <li>이 책을 읽는 법</li>
+    <li>학습곡선이 두 번 꺾인다</li>
+    <li>모델 안에 두 개의 풀이가 있다</li>
+    <li>지연은 어디서 오나 — 용수철이 약해서</li>
+    <li>세 국면: 암기 → 회로 형성 → 정리</li>
+    <li>왜 계단처럼 보이나 — 임계점과 포화</li>
+    <li>컴퓨터 비전에서는 어떻게 보이나</li>
+    <li>비전 그로킹이 일어나는 네 가지 조건</li>
+    <li>Kaggle 30분 실험실</li>
+    <li>학습곡선을 읽는 다섯 규칙</li>
+    <li>내 문제에 붙이기</li>
+    <li>정리 — 한 장 카드</li>
+  </ol>
+
+  <h2>만든 방식</h2>
+  <p>본문의 모든 계산값 표는 python3로 실제 계산했고, 코드 스니펫은 <code>py_compile</code>로
+    문법을 검사했다. 그림은 개념도이며 측정값이 아니다. 인용한 논문은 절 번호까지 적었고,
+    원문을 읽지 않은 참고문헌은 그렇게 표시했다.</p>
+
+  <h2>함께 보기</h2>
+  <div class="cards">
+    <a class="card" href="https://kimhs950627.github.io/causality-workbook/">
+      <b>CAUSALITY</b><span>인과추론 워크북</span><em>15장 · 105쪽 · DAG→인과 딥러닝</em></a>
+    <a class="card" href="https://kimhs950627.github.io/ml_dl_study_material/">
+      <b>ML/DL</b><span>학습 자료 보관소</span><em>softmax · CT-HMM</em></a>
+    <a class="card" href="https://kimhs950627.github.io/">
+      <b>INDEX</b><span>발행한 페이지 전체</span><em>kimhs950627.github.io</em></a>
+  </div>
+
+  <footer>
+    학습용 교재 · 2026<br/>
+    근거 문헌: Power et al. 2022 · Nanda et al. 2023 · Liu et al. 2022/2023 ·
+    ICLR 2025 · arXiv:2502.01774 · arXiv:2402.15555
+  </footer>
+</main>
+</body>
+</html>
